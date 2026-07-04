@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>La Buona Stella &middot; 430 Pratt Avenue, St. Helena — Presented by Naomi Glass</title>
+<meta name="description" content="La Buona Stella &middot; 430 Pratt Avenue, St. Helena, CA 94574 — a 2-acre Napa Valley estate with pool, vineyard, and guest house. Minimum 30-day vacation rental presented by Naomi Glass, Coldwell Banker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --coal: #2B2420;
+  --teal: #4A3C2E;
+  --teal-mid: #5C4A38;
+  --gold: #B5652E;
+  --gold-light: #CB8752;
+  --cream: #FAF3E8;
+  --text-mid: #6B5D4F;
+  --text-light: #9C9086;
+  --border: rgba(181,101,46,0.2);
+  --font-display: 'Bodoni Moda', serif;
+  --font-accent: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+  --nav-h: 100px;
+  --ease: cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);color:var(--coal);background:#fff;}
+
+#scroll-progress{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light));width:0%;z-index:1001;transition:width 0.08s linear;}
+
+#top-nav{position:fixed;top:0;left:0;right:0;z-index:200;background:transparent;border-bottom:1px solid transparent;transition:background 0.35s ease,border-color 0.35s ease;}#top-nav.scrolled{background:rgba(255,255,255,0.97);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);border-bottom:1px solid rgba(0,0,0,0.08);}
+.nav-inner{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0.5rem 2.5rem;min-height:var(--nav-h);gap:0.35rem;}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{display:block;padding:0.5rem 1.2rem;font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.85);text-decoration:none;transition:color 0.25s var(--ease);font-weight:500;}#top-nav.scrolled .nav-links a{color:rgba(43,36,32,0.65);}#top-nav.scrolled .nav-links a:hover,#top-nav.scrolled .nav-links a.active{color:var(--gold);}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);}
+.nav-hamburger{display:none;background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;}#top-nav.scrolled .nav-hamburger{color:var(--coal);}
+.nav-wordmark{font-family:var(--font-accent);font-size:1rem;font-style:italic;color:#fff;opacity:0;transition:opacity 0.35s ease,color 0.35s ease;text-align:center;letter-spacing:0.02em;}#top-nav.scrolled .nav-wordmark{opacity:1;color:var(--coal);}
+
+#hero{position:relative;min-height:100vh;background:url('images/hero-exterior.jpg') center/cover no-repeat;display:flex;align-items:center;overflow:hidden;}
+#hero::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(43,36,32,0.93) 0%,rgba(43,36,32,0.5) 45%,rgba(43,36,32,0.22) 100%);z-index:1;}
+#hero::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(43,36,32,0.55) 0%,transparent 60%);z-index:1;}
+.hero-content{position:relative;z-index:10;width:100%;max-width:800px;margin:0 auto;padding:0 2.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center;}
+.hero-left{width:100%;}
+.hero-eyebrow{font-size:0.68rem;font-weight:500;color:var(--gold);letter-spacing:0.28em;text-transform:uppercase;margin-bottom:0.9rem;text-align:center;}
+h1.hero-subaddress{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,4rem);font-weight:400;color:#fff;line-height:1.05;margin-bottom:0.4rem;letter-spacing:-0.015em;}
+.hero-city{font-family:var(--font-accent);font-size:clamp(1rem,1.8vw,1.4rem);font-weight:400;color:rgba(255,255,255,0.5);font-style:italic;letter-spacing:0.04em;margin-bottom:0;}
+.hero-price-block{text-align:center;border-left:none;border-top:1px solid rgba(181,101,46,0.3);padding-top:2rem;margin-top:2rem;width:100%;}
+.hero-price-label{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.5rem;font-weight:500;text-align:center;}
+.hero-price{font-family:var(--font-display);font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:400;color:var(--gold);line-height:1;letter-spacing:-0.01em;margin-bottom:1.75rem;}
+.hero-cta-group{display:flex;flex-direction:row;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.hero-cta{padding:0.85rem 2rem;font-family:var(--font-body);font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;font-weight:700;cursor:pointer;text-decoration:none;display:block;text-align:center;transition:all 0.25s var(--ease);}
+.hero-cta-primary{background:var(--gold);color:#fff;border:2px solid var(--gold);}
+.hero-cta-primary:hover{background:var(--gold-light);border-color:var(--gold-light);}
+.hero-cta-secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.3);}
+.hero-cta-secondary:hover{border-color:rgba(255,255,255,0.7);}
+.hero-scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.28);font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;z-index:10;animation:float-hint 2.5s ease-in-out infinite;}
+.scroll-mouse{width:22px;height:34px;border:1px solid rgba(255,255,255,0.2);border-radius:12px;display:flex;justify-content:center;padding-top:5px;}
+.scroll-wheel{width:2px;height:6px;background:var(--gold);border-radius:2px;animation:wheel-drop 2s ease-in-out infinite;}
+@keyframes float-hint{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(5px);}}
+@keyframes wheel-drop{0%{transform:translateY(0);opacity:1;}100%{transform:translateY(9px);opacity:0;}}
+
+#stats-ticker{background:#fff;border-top:1px solid rgba(0,0,0,0.07);border-bottom:1px solid rgba(0,0,0,0.07);}
+.stats-ticker-inner{max-width:1280px;margin:0 auto;padding:0 2.5rem;display:grid;grid-template-columns:repeat(4,1fr);}
+.ticker-stat{height:140px;padding:0 1.5rem;border-right:1px solid rgba(0,0,0,0.07);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ticker-stat:last-child{border-right:none;}
+.ticker-val{font-family:var(--font-display);font-size:2.1rem;color:var(--coal);line-height:1;margin-bottom:0.45rem;letter-spacing:-0.01em;}
+.ticker-label{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(43,36,32,0.5);font-weight:500;text-align:center;}
+
+section{scroll-margin-top:var(--nav-h);}
+.section-inner{max-width:1280px;margin:0 auto;padding:6rem 2.5rem;}
+.section-eyebrow{display:flex;align-items:center;gap:1rem;font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.8rem;font-weight:700;}
+.section-eyebrow::before{content:'';display:block;width:24px;height:1px;background:var(--gold);flex-shrink:0;}
+.section-title{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:400;color:var(--coal);margin-bottom:3rem;line-height:1.15;letter-spacing:-0.01em;}
+.section-title--light{color:var(--coal);}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.rd1{transition-delay:0.1s;}.rd2{transition-delay:0.2s;}.rd3{transition-delay:0.3s;}.rd4{transition-delay:0.4s;}.rd5{transition-delay:0.5s;}
+
+#details{background:var(--cream);}
+.details-body{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start;}
+.details-description p{font-size:1rem;line-height:1.9;color:var(--text-mid);font-weight:300;margin-bottom:1.3rem;}
+
+.key-facts{background:#fff;border:1px solid rgba(0,0,0,0.07);padding:2.25rem;}
+.key-facts-header{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid rgba(0,0,0,0.06);}
+.key-fact-row{display:flex;justify-content:space-between;align-items:center;padding:0.8rem 0;border-bottom:1px solid rgba(0,0,0,0.05);}
+.kf-key{font-size:0.82rem;color:var(--text-light);font-weight:400;}
+.kf-val{font-size:0.88rem;color:var(--coal);font-weight:500;text-align:right;}
+.mls-badge{margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(0,0,0,0.06);font-size:0.68rem;color:var(--text-light);letter-spacing:0.05em;}
+
+#features{background:#fff;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(0,0,0,0.06);}
+.feature-item{background:#fff;padding:2.5rem 2rem;transition:background 0.3s;}
+.feature-item:hover{background:var(--cream);}
+.feature-title{font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:0.55rem;font-weight:700;}
+.feature-desc{font-size:0.9rem;color:var(--text-mid);line-height:1.7;font-weight:300;}
+
+#gallery{background:var(--cream);padding:5rem 0;}
+.gallery-header{max-width:1280px;margin:0 auto;padding:0 2.5rem 2.5rem;display:flex;align-items:flex-end;justify-content:space-between;}
+.gallery-title{font-family:var(--font-display);font-size:clamp(1.6rem,2.5vw,2.2rem);font-weight:400;color:var(--coal);letter-spacing:-0.01em;}
+.gallery-subtitle{font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(43,36,32,0.45);font-weight:500;}
+.carousel-wrap{max-width:1280px;margin:0 auto;padding:0 2.5rem;position:relative;}
+.carousel-viewport{overflow:hidden;position:relative;border:1px solid rgba(181,101,46,0.1);cursor:grab;}
+.carousel-viewport:active{cursor:grabbing;}
+.carousel-track{display:flex;transition:transform 0.5s cubic-bezier(0.4,0,0.2,1);will-change:transform;}
+.carousel-slide{flex:0 0 100%;width:100%;height:60vh;max-height:600px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#1d1712;}
+.carousel-slide img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;transition:transform 0.6s ease;background:#17120e;}
+.carousel-slide:hover img{transform:none;}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(43,36,32,0.72);backdrop-filter:blur(4px);border:1px solid rgba(181,101,46,0.18);color:var(--gold);width:48px;height:48px;font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.25s var(--ease);z-index:10;}
+.carousel-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold);}
+.carousel-prev{left:1rem;}.carousel-next{right:1rem;}
+.carousel-counter{position:absolute;bottom:1rem;right:1rem;background:rgba(43,36,32,0.72);backdrop-filter:blur(4px);color:rgba(255,255,255,0.65);font-size:0.62rem;letter-spacing:0.12em;padding:0.35rem 0.75rem;z-index:10;font-weight:500;}
+.expand-btn{position:absolute;bottom:1rem;left:1rem;background:rgba(43,36,32,0.72);backdrop-filter:blur(4px);border:none;color:rgba(255,255,255,0.5);width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;z-index:10;transition:color 0.25s;}
+.expand-btn:hover{color:var(--gold);}
+.carousel-dots{display:flex;justify-content:center;flex-wrap:wrap;gap:0.5rem;padding:1.5rem 0 0;}
+.carousel-dot{width:20px;height:2px;background:rgba(181,101,46,0.22);border:none;cursor:pointer;transition:background 0.25s,transform 0.25s;padding:0;}
+.carousel-dot.active{background:var(--gold);transform:scaleX(1.4);}
+.carousel-thumbs{display:flex;gap:4px;margin-top:4px;overflow-x:auto;scrollbar-width:none;}
+.carousel-thumbs::-webkit-scrollbar{display:none;}
+.carousel-thumb{min-width:90px;height:60px;cursor:pointer;background:#1d1712;border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:1.1rem;opacity:0.42;transition:all 0.25s var(--ease);flex-shrink:0;overflow:hidden;}
+.carousel-thumb img{width:100%;height:100%;object-fit:contain;background:#1d1712;}
+.carousel-thumb.active{border-color:var(--gold);opacity:1;}
+.carousel-thumb:hover{opacity:0.8;}
+.gallery-note{max-width:1280px;margin:1.5rem auto 0;padding:0 2.5rem;font-size:0.7rem;color:rgba(43,36,32,0.4);letter-spacing:0.05em;}
+
+#lightbox{display:none;position:fixed;inset:0;background:rgba(12,9,7,0.97);z-index:2000;align-items:center;justify-content:center;}
+#lightbox.open{display:flex;}
+.lightbox-img-wrap{max-width:90vw;max-height:85vh;display:flex;align-items:center;justify-content:center;}
+.lightbox-img-wrap img{max-width:100%;max-height:85vh;object-fit:contain;}
+.lightbox-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:rgba(255,255,255,0.4);font-size:1.5rem;cursor:pointer;transition:color 0.25s;width:44px;height:44px;display:flex;align-items:center;justify-content:center;}
+.lightbox-close:hover{color:#fff;}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(181,101,46,0.1);border:1px solid rgba(181,101,46,0.2);color:var(--gold);width:50px;height:50px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.4rem;transition:all 0.25s;}
+.lightbox-nav:hover{background:var(--gold);color:#fff;}
+.lightbox-prev{left:1.5rem;}.lightbox-next{right:1.5rem;}
+.lightbox-counter{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);font-size:0.72rem;letter-spacing:0.15em;color:rgba(255,255,255,0.35);font-weight:500;}
+
+#amenities{background:#fff;}
+.amenities-intro{max-width:600px;margin-bottom:3.5rem;}
+.amenities-intro p{font-size:0.95rem;line-height:1.85;color:rgba(43,36,32,0.65);font-weight:300;}
+.amenities-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(181,101,46,0.15);}
+.amenity-card{background:var(--cream);padding:2.5rem 2rem;transition:background 0.3s;}
+.amenity-card:hover{background:#f2e6d5;}
+.amenity-card--featured{background:var(--cream);border:none;}
+.amenity-card--featured:hover{background:#f2e6d5;}
+.amenity-name{font-family:var(--font-display);font-size:1.1rem;color:var(--gold);margin-bottom:0.5rem;font-weight:400;letter-spacing:-0.01em;}
+.amenity-desc{font-size:0.8rem;color:rgba(43,36,32,0.55);line-height:1.65;font-weight:300;}
+
+#neighborhood{background:var(--cream);}
+.neighborhood-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.neighborhood-copy p{font-size:0.95rem;line-height:1.9;color:var(--text-mid);font-weight:300;margin-bottom:1.2rem;}
+.walk-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-bottom:2.5rem;}
+.walk-score-item{text-align:center;background:#fff;padding:1.5rem 1rem;border:1px solid rgba(0,0,0,0.06);}
+.ws-number{font-family:var(--font-display);font-size:1.9rem;font-weight:400;color:var(--coal);display:block;line-height:1;margin-bottom:0.25rem;}
+.ws-label{font-size:0.58rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-light);font-weight:500;}
+.neighborhood-highlights{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+.nh-item{background:#fff;border-left:2px solid var(--gold);padding:1rem 1.1rem;transition:transform 0.25s;}
+.nh-item:hover{transform:translateX(3px);}
+.nh-item-name{font-size:0.82rem;font-weight:600;color:var(--coal);margin-bottom:0.2rem;}
+.nh-item-desc{font-size:0.72rem;color:var(--text-light);font-weight:300;}
+
+#map-section{background:#fff;padding:0;}
+.map-embed{width:100%;height:440px;border:none;display:block;filter:grayscale(15%) contrast(0.94);}
+
+#schedule{background:#fff;}
+.schedule-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;align-items:start;}
+.open-house-card{background:var(--cream);border:1px solid rgba(0,0,0,0.07);padding:2rem;display:flex;gap:1.5rem;align-items:flex-start;margin-bottom:1rem;transition:all 0.3s var(--ease);}
+.open-house-card:hover{border-color:rgba(181,101,46,0.35);transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.07);}
+.oh-date-box{background:var(--coal);color:#fff;text-align:center;padding:1rem 1.2rem;min-width:76px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.oh-icon{font-size:1.6rem;}
+.oh-type{font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;font-weight:700;}
+.oh-time{font-family:var(--font-display);font-size:1.3rem;color:var(--coal);margin-bottom:0.5rem;font-weight:400;}
+.oh-note{font-size:0.78rem;color:var(--text-light);font-weight:300;}
+.schedule-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;}
+.private-showing{background:var(--cream);padding:2.75rem;}
+.ps-title{font-family:var(--font-display);font-size:1.5rem;font-weight:400;color:var(--coal);margin-bottom:0.6rem;letter-spacing:-0.01em;}
+.ps-sub{font-size:0.85rem;color:rgba(43,36,32,0.6);font-weight:300;line-height:1.7;margin-bottom:2rem;}
+.ps-contact{display:flex;flex-direction:column;gap:0.65rem;margin-bottom:2rem;}
+.ps-contact-item{display:flex;align-items:center;gap:0.75rem;}
+.ps-icon{font-size:0.9rem;opacity:0.6;width:20px;text-align:center;}
+.ps-val{font-size:0.88rem;color:var(--coal);text-decoration:none;font-weight:400;transition:color 0.25s;}
+.ps-val:hover{color:var(--gold);}
+
+#agent{background:var(--cream);}
+.agent-grid{display:grid;grid-template-columns:1fr;max-width:480px;margin:0 auto;background:rgba(181,101,46,0.2);}
+.agent-card{background:var(--cream);padding:3.5rem 3rem;text-align:center;display:flex;flex-direction:column;align-items:center;}
+.agent-presented{font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;font-weight:700;}
+.agent-name{font-family:var(--font-display);font-size:2.2rem;font-weight:400;color:var(--coal);margin-bottom:0.4rem;letter-spacing:-0.01em;line-height:1.1;}
+.agent-title,.agent-brokerage{font-size:0.8rem;color:rgba(43,36,32,0.55);font-weight:300;line-height:1.6;}
+.agent-brokerage{font-style:italic;color:rgba(43,36,32,0.4);}
+.agent-divider{height:1px;background:var(--gold);opacity:0.45;margin:1.5rem auto;width:3rem;}
+.agent-contacts{display:flex;flex-direction:column;gap:0.9rem;}
+.agent-contact-row{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;}
+.ac-label{font-size:0.58rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(43,36,32,0.5);width:3.5rem;flex-shrink:0;font-weight:500;}
+.ac-val{font-size:0.9rem;color:var(--coal);text-decoration:none;font-weight:400;transition:color 0.25s;}
+.ac-val:hover{color:var(--gold);}
+
+#contact{background:#fff;}
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;}
+.contact-intro p{font-size:0.95rem;line-height:1.9;color:var(--text-mid);font-weight:300;margin-bottom:1rem;}
+.form-group{margin-bottom:1.2rem;}
+.form-label{display:block;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--text-light);margin-bottom:0.5rem;font-weight:500;}
+.form-input,.form-textarea{width:100%;border:1px solid rgba(0,0,0,0.12);background:#fff;padding:0.85rem 1rem;font-family:var(--font-body);font-size:0.9rem;color:var(--coal);font-weight:300;outline:none;transition:border-color 0.25s;-webkit-appearance:none;}
+.form-input:focus,.form-textarea:focus{border-color:var(--gold);}
+.form-textarea{min-height:110px;resize:vertical;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+
+.btn-dark{background:var(--coal);color:#fff;border:2px solid var(--coal);padding:0.85rem 2rem;font-family:var(--font-body);font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block;transition:all 0.25s var(--ease);}
+.btn-dark:hover{background:var(--gold);border-color:var(--gold);color:#fff;}
+.btn-gold{background:var(--gold);color:#fff;border:2px solid var(--gold);padding:0.85rem 2rem;font-family:var(--font-body);font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block;transition:all 0.25s var(--ease);}
+.btn-gold:hover{background:var(--gold-light);border-color:var(--gold-light);}
+.btn-outline{background:transparent;color:var(--coal);border:2px solid var(--coal);padding:0.85rem 2rem;font-family:var(--font-body);font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;font-weight:700;text-decoration:none;display:inline-block;transition:all 0.25s var(--ease);}
+.btn-outline:hover{background:var(--coal);color:#fff;}
+
+#mobile-cta{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--coal);border-top:1px solid var(--border);padding:1rem 1.5rem;z-index:300;gap:0.75rem;}
+#mobile-cta a{flex:1;text-align:center;padding:0.85rem 0.5rem;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;font-weight:700;text-decoration:none;display:block;transition:all 0.25s;}
+.mobile-cta-call{background:var(--gold);color:#fff;}
+.mobile-cta-call:hover{background:var(--gold-light);}
+.mobile-cta-inquiry{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.2);}
+.mobile-cta-inquiry:hover{border-color:rgba(255,255,255,0.6);}
+
+footer{background:var(--coal);border-top:1px solid rgba(255,255,255,0.04);}
+.footer-inner{max-width:1280px;margin:0 auto;padding:2.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.footer-brand{font-family:var(--font-accent);font-size:1.1rem;color:rgba(255,255,255,0.55);font-style:italic;text-decoration:none;}
+.footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:0.4rem;}
+.footer-mls{font-size:0.65rem;color:rgba(255,255,255,0.18);letter-spacing:0.06em;}
+.footer-print{font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.18);cursor:pointer;background:none;border:none;transition:color 0.25s;font-family:var(--font-body);font-weight:500;}
+.footer-print:hover{color:var(--gold);}
+.footer-disc{max-width:1280px;margin:0 auto;padding:0 2.5rem 1.5rem;font-size:0.65rem;line-height:1.65;color:rgba(255,255,255,0.13);}
+#form-success{display:none;background:rgba(181,101,46,0.08);border:1px solid rgba(181,101,46,0.3);color:var(--coal);padding:1.25rem 1.5rem;font-size:0.88rem;margin-top:1rem;line-height:1.6;text-align:center;}
+
+@media(max-width:960px){
+  .nav-links{display:none;}
+  .nav-hamburger{display:block;}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:var(--nav-h);left:0;right:0;background:rgba(255,255,255,0.99);padding:1rem 0;border-top:1px solid rgba(0,0,0,0.08);}.nav-links.open a{color:rgba(43,36,32,0.65)!important;}
+  .nav-links.open li{border-bottom:1px solid rgba(0,0,0,0.06);}
+  .hero-content{align-items:center;}
+  .hero-price-block{text-align:center;}
+  .hero-cta-group{flex-direction:row;justify-content:center;}
+  .ticker-stat:nth-child(5){display:none;}
+  .section-inner{padding:4rem 1.5rem;}
+  .details-body,.neighborhood-layout,.schedule-layout,.contact-layout{grid-template-columns:1fr;gap:2.5rem;}
+  .features-grid{grid-template-columns:1fr 1fr;}
+  .amenities-grid{grid-template-columns:1fr 1fr;}
+  .agent-grid{grid-template-columns:1fr;}
+  .gallery-header{padding:0 1.5rem 1.5rem;}
+  .carousel-wrap{padding:0 1.5rem;}
+  .gallery-note{padding:0 1.5rem;}
+  .carousel-thumb{min-width:70px;height:48px;}
+  .footer-inner{flex-direction:column;align-items:flex-start;padding:2rem 1.5rem;}
+  .footer-right{align-items:flex-start;}
+  .footer-disc{padding:0 1.5rem 1.5rem;}
+  .form-row-2{grid-template-columns:1fr;}
+  #mobile-cta{display:flex;}
+  body{padding-bottom:80px;}
+}
+@media(max-width:600px){
+  :root{--nav-h:56px;}
+  .section-inner{padding:3rem 1.2rem;}
+  .section-title{font-size:1.65rem;}
+  h1.hero-subaddress{font-size:2.2rem;}
+  .hero-price{font-size:1.9rem;}
+  .hero-cta-group{flex-direction:column;}
+  .stats-ticker-inner{grid-template-columns:repeat(2,1fr);}
+  .ticker-stat:nth-child(3),.ticker-stat:nth-child(4),.ticker-stat:nth-child(5){display:flex;}
+  .ticker-stat:nth-child(1),.ticker-stat:nth-child(2){border-bottom:1px solid rgba(0,0,0,0.07);}
+  .ticker-stat:nth-child(2),.ticker-stat:nth-child(4){border-right:none;}
+  .features-grid{grid-template-columns:1fr;}
+  .amenities-grid{grid-template-columns:1fr;}
+  .neighborhood-highlights{grid-template-columns:1fr;}
+  .walk-scores{grid-template-columns:1fr 1fr 1fr;}
+  .carousel-wrap{padding:0;}
+  .gallery-header{padding:0 1.2rem 1.2rem;}
+  .gallery-note{padding:0 1.2rem;}
+  .carousel-btn{width:40px;height:40px;}
+  .carousel-thumb{min-width:56px;height:38px;}
+  .schedule-actions{flex-direction:column;}
+  .footer-inner{padding:1.5rem 1.2rem;}
+  .footer-disc{padding:0 1.2rem 1.2rem;}
+}
+@media print{
+  #top-nav,#mobile-cta,.hero-scroll-hint,.carousel-btn,.expand-btn,.carousel-dots,.carousel-thumbs,#lightbox{display:none!important;}
+  body{padding-bottom:0;}
+  #hero{min-height:40vh;}
+}
+</style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&#10005;</button>
+  <button class="lightbox-nav lightbox-prev" onclick="lightboxMove(-1)" aria-label="Previous">&#8249;</button>
+  <div class="lightbox-img-wrap" id="lightbox-content"></div>
+  <button class="lightbox-nav lightbox-next" onclick="lightboxMove(1)" aria-label="Next">&#8250;</button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+<nav id="top-nav">
+  <div class="nav-inner">
+    <div style="display:flex;align-items:center;justify-content:center;width:100%;position:relative;">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#details">Details</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#amenities">Amenities</a></li>
+        <li><a href="#neighborhood">Napa Valley</a></li>
+        <li><a href="#schedule">Availability</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu" style="position:absolute;right:0;">&#9776;</button>
+    </div>
+    <div class="nav-wordmark">La Buona Stella &middot; St. Helena</div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-eyebrow">St. Helena &middot; Napa Valley, California</div>
+      <h1 class="hero-subaddress">La Buona Stella</h1>
+      <div class="hero-city">430 Pratt Avenue, St. Helena, CA 94574</div>
+    </div>
+    <div class="hero-price-block">
+      <div class="hero-price-label">Vacation Rental &middot; 30-Day Minimum</div>
+      <div class="hero-price">Inquire for Rates &amp; Availability</div>
+      <div class="hero-cta-group">
+        <a href="#contact" class="hero-cta hero-cta-primary">Inquire to Book</a>
+        <a href="#gallery" class="hero-cta hero-cta-secondary">View Photos</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div id="stats-ticker">
+  <div class="stats-ticker-inner">
+    <div class="ticker-stat reveal rd1"><span class="ticker-val" data-target="2">0</span><span class="ticker-label">Acres</span></div>
+    <div class="ticker-stat reveal rd2"><span class="ticker-val">3</span><span class="ticker-label">Bedrooms</span></div>
+    <div class="ticker-stat reveal rd3"><span class="ticker-val">3</span><span class="ticker-label">Bathrooms</span></div>
+    <div class="ticker-stat reveal rd4"><span class="ticker-val" data-target="30">0</span><span class="ticker-label">Night Minimum Stay</span></div>
+  </div>
+</div>
+
+<section id="details">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Property Overview</div>
+    <h2 class="section-title reveal rd1">European Country Living<br>on Two Napa Valley Acres</h2>
+    <div class="details-body">
+      <div class="details-description reveal rd2">
+        <p>La Buona Stella is a Napa Valley property furnished in European country style and surrounded by oleander, olive trees, rosemary and vineyards. The Mediterranean landscaping provides peace and seclusion, yet one can easily walk to the charming village of St. Helena.</p>
+        <p>The 2-acre property is comprised of a renovated main residence &mdash; <em>La Cascina</em> &mdash; atop a stone wine cellar, a guest house known as <em>Il Pollaio</em>, circa-1890 barns and outbuildings, a swimming pool and spa, a pool house with shower and changing room, a courtyard with fountain, outdoor dining pergolas, lawn, vineyard, and extensive fruit trees, herb, vegetable and flower gardens. Among the produce and animals raised at the property are wine grapes, olives, doves, and chickens.</p>
+        <p><em>La Cascina</em>, the main residence, is renovated with Tuscan terra cotta tiles, light plaster walls, handcrafted beam ceilings, and custom woodwork. The living room and dining area enjoy vineyard views through floor-to-ceiling French windows, adjacent to a gourmet country kitchen with limestone counters, a Sub-Zero refrigerator, and Thermador double ovens.</p>
+        <p>The bedroom wing includes a master bedroom with a bay window over the garden and fountain, and a guest bedroom overlooking its own courtyard. The lower level houses the property&rsquo;s original winery, with its Napa stone walls and a full winery kitchen.</p>
+      </div>
+      <div class="key-facts reveal rd3">
+        <div class="key-facts-header">Key Details</div>
+        <div class="key-fact-row"><span class="kf-key">Main Residence</span><span class="kf-val">La Cascina</span></div>
+        <div class="key-fact-row"><span class="kf-key">Guest House</span><span class="kf-val">Il Pollaio, 700 Sq Ft</span></div>
+        <div class="key-fact-row"><span class="kf-key">Property Size</span><span class="kf-val">2 Acres</span></div>
+        <div class="key-fact-row"><span class="kf-key">Bedrooms</span><span class="kf-val">3 &plus; Guest House</span></div>
+        <div class="key-fact-row"><span class="kf-key">Bathrooms</span><span class="kf-val">3</span></div>
+        <div class="key-fact-row"><span class="kf-key">Pool &amp; Spa</span><span class="kf-val">Pool &amp; 7&prime; Sundance Spa</span></div>
+        <div class="key-fact-row"><span class="kf-key">Minimum Stay</span><span class="kf-val">30 Nights</span></div>
+        <div class="mls-badge">Presented by Naomi Glass &middot; DRE #00614791</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Highlights</div>
+    <h2 class="section-title reveal rd1">What Makes This Estate Special</h2>
+    <div class="features-grid">
+      <div class="feature-item reveal"><div class="feature-title">Vineyard Views</div><p class="feature-desc">Floor-to-ceiling French windows frame the estate&rsquo;s own vineyard from the living room and dining area.</p></div>
+      <div class="feature-item reveal rd1"><div class="feature-title">Gourmet Country Kitchen</div><p class="feature-desc">Limestone counters, a Sub-Zero refrigerator, Thermador double ovens, and a commercial espresso machine.</p></div>
+      <div class="feature-item reveal rd2"><div class="feature-title">Original Wine Cellar</div><p class="feature-desc">The lower level preserves the property&rsquo;s original winery, with Napa stone walls and a dedicated winery kitchen.</p></div>
+      <div class="feature-item reveal rd3"><div class="feature-title">Pool &amp; Sundance Spa</div><p class="feature-desc">A swimming pool and 7-foot Sundance therapeutic spa, surrounded by vineyards and mountain views.</p></div>
+      <div class="feature-item reveal rd4"><div class="feature-title">Guest House, &ldquo;Il Pollaio&rdquo;</div><p class="feature-desc">A converted 1890s farm building with its own living area, kitchenette, and sleeping alcove overlooking the garden.</p></div>
+      <div class="feature-item reveal rd5"><div class="feature-title">Gardens &amp; Livestock</div><p class="feature-desc">Wine grapes, olives, doves, and chickens are raised on the property, alongside herb and vegetable gardens.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="gallery-header">
+    <div>
+      <div style="font-size:0.6rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;font-weight:500;">Photo Gallery</div>
+      <div class="gallery-title">La Buona Stella in Photos</div>
+    </div>
+    <div class="gallery-subtitle">19 Images &middot; Click to Expand</div>
+  </div>
+  <div class="carousel-wrap">
+    <div class="carousel-viewport" id="carouselViewport">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide" onclick="openLightbox(0)"><img src="images/hero-exterior.jpg" alt="Pool & Sundance Spa"></div>
+        <div class="carousel-slide" onclick="openLightbox(1)"><img src="images/vineyard-view.jpg" alt="Estate Vineyard at Sunset"></div>
+        <div class="carousel-slide" onclick="openLightbox(2)"><img src="images/house-front-01.jpg" alt="La Cascina at Dusk"></div>
+        <div class="carousel-slide" onclick="openLightbox(3)"><img src="images/house-front-02.jpg" alt="Main House & Grounds"></div>
+        <div class="carousel-slide" onclick="openLightbox(4)"><img src="images/courtyard-fountain.jpg" alt="Courtyard Fountain"></div>
+        <div class="carousel-slide" onclick="openLightbox(5)"><img src="images/living-room-01.jpg" alt="Living Room"></div>
+        <div class="carousel-slide" onclick="openLightbox(6)"><img src="images/living-room-02.jpg" alt="Living Room & Vineyard View"></div>
+        <div class="carousel-slide" onclick="openLightbox(7)"><img src="images/dining-room.jpg" alt="Dining Area"></div>
+        <div class="carousel-slide" onclick="openLightbox(8)"><img src="images/master-bedroom-01.jpg" alt="Master Bedroom"></div>
+        <div class="carousel-slide" onclick="openLightbox(9)"><img src="images/master-bedroom-02.jpg" alt="Master Bedroom Detail"></div>
+        <div class="carousel-slide" onclick="openLightbox(10)"><img src="images/guest-bedroom.jpg" alt="Guest Bedroom"></div>
+        <div class="carousel-slide" onclick="openLightbox(11)"><img src="images/guest-bath.jpg" alt="Guest Bathroom"></div>
+        <div class="carousel-slide" onclick="openLightbox(12)"><img src="images/guesthouse-front.jpg" alt="Il Pollaio, Guest House Entrance"></div>
+        <div class="carousel-slide" onclick="openLightbox(13)"><img src="images/guesthouse-kitchen.jpg" alt="Guest House Living & Kitchenette"></div>
+        <div class="carousel-slide" onclick="openLightbox(14)"><img src="images/guesthouse-bed-01.jpg" alt="Guest House Sleeping Alcove"></div>
+        <div class="carousel-slide" onclick="openLightbox(15)"><img src="images/pergola-table.jpg" alt="Outdoor Dining Pergola"></div>
+        <div class="carousel-slide" onclick="openLightbox(16)"><img src="images/harvest-table.jpg" alt="Vineyard Harvest Table"></div>
+        <div class="carousel-slide" onclick="openLightbox(17)"><img src="images/petanque.jpg" alt="Pétanque on the Lawn"></div>
+        <div class="carousel-slide" onclick="openLightbox(18)"><img src="images/chickens.jpg" alt="Estate Chickens"></div>
+      </div>
+      <button class="carousel-btn carousel-prev" onclick="carouselMove(-1)" aria-label="Previous">&#8249;</button>
+      <button class="carousel-btn carousel-next" onclick="carouselMove(1)" aria-label="Next">&#8250;</button>
+      <div class="carousel-counter"><span id="carouselCurrent">1</span> / <span id="carouselTotal">19</span></div>
+      <button class="expand-btn" onclick="openLightbox(carouselIdx)" title="View fullscreen">&#8599;</button>
+    </div>
+    <div class="carousel-thumbs" id="carouselThumbs">
+      <div class="carousel-thumb active" onclick="carouselGo(0)"><img src="images/hero-exterior.jpg" alt="Pool & Sundance Spa"></div>
+      <div class="carousel-thumb" onclick="carouselGo(1)"><img src="images/vineyard-view.jpg" alt="Estate Vineyard at Sunset"></div>
+      <div class="carousel-thumb" onclick="carouselGo(2)"><img src="images/house-front-01.jpg" alt="La Cascina at Dusk"></div>
+      <div class="carousel-thumb" onclick="carouselGo(3)"><img src="images/house-front-02.jpg" alt="Main House & Grounds"></div>
+      <div class="carousel-thumb" onclick="carouselGo(4)"><img src="images/courtyard-fountain.jpg" alt="Courtyard Fountain"></div>
+      <div class="carousel-thumb" onclick="carouselGo(5)"><img src="images/living-room-01.jpg" alt="Living Room"></div>
+      <div class="carousel-thumb" onclick="carouselGo(6)"><img src="images/living-room-02.jpg" alt="Living Room & Vineyard View"></div>
+      <div class="carousel-thumb" onclick="carouselGo(7)"><img src="images/dining-room.jpg" alt="Dining Area"></div>
+      <div class="carousel-thumb" onclick="carouselGo(8)"><img src="images/master-bedroom-01.jpg" alt="Master Bedroom"></div>
+      <div class="carousel-thumb" onclick="carouselGo(9)"><img src="images/master-bedroom-02.jpg" alt="Master Bedroom Detail"></div>
+      <div class="carousel-thumb" onclick="carouselGo(10)"><img src="images/guest-bedroom.jpg" alt="Guest Bedroom"></div>
+      <div class="carousel-thumb" onclick="carouselGo(11)"><img src="images/guest-bath.jpg" alt="Guest Bathroom"></div>
+      <div class="carousel-thumb" onclick="carouselGo(12)"><img src="images/guesthouse-front.jpg" alt="Il Pollaio, Guest House Entrance"></div>
+      <div class="carousel-thumb" onclick="carouselGo(13)"><img src="images/guesthouse-kitchen.jpg" alt="Guest House Living & Kitchenette"></div>
+      <div class="carousel-thumb" onclick="carouselGo(14)"><img src="images/guesthouse-bed-01.jpg" alt="Guest House Sleeping Alcove"></div>
+      <div class="carousel-thumb" onclick="carouselGo(15)"><img src="images/pergola-table.jpg" alt="Outdoor Dining Pergola"></div>
+      <div class="carousel-thumb" onclick="carouselGo(16)"><img src="images/harvest-table.jpg" alt="Vineyard Harvest Table"></div>
+      <div class="carousel-thumb" onclick="carouselGo(17)"><img src="images/petanque.jpg" alt="Pétanque on the Lawn"></div>
+      <div class="carousel-thumb" onclick="carouselGo(18)"><img src="images/chickens.jpg" alt="Estate Chickens"></div>
+    </div>
+    <div class="carousel-dots" id="carouselDots">
+      <button class="carousel-dot active" onclick="carouselGo(0)"></button>
+      <button class="carousel-dot" onclick="carouselGo(1)"></button>
+      <button class="carousel-dot" onclick="carouselGo(2)"></button>
+      <button class="carousel-dot" onclick="carouselGo(3)"></button>
+      <button class="carousel-dot" onclick="carouselGo(4)"></button>
+      <button class="carousel-dot" onclick="carouselGo(5)"></button>
+      <button class="carousel-dot" onclick="carouselGo(6)"></button>
+      <button class="carousel-dot" onclick="carouselGo(7)"></button>
+      <button class="carousel-dot" onclick="carouselGo(8)"></button>
+      <button class="carousel-dot" onclick="carouselGo(9)"></button>
+      <button class="carousel-dot" onclick="carouselGo(10)"></button>
+      <button class="carousel-dot" onclick="carouselGo(11)"></button>
+      <button class="carousel-dot" onclick="carouselGo(12)"></button>
+      <button class="carousel-dot" onclick="carouselGo(13)"></button>
+      <button class="carousel-dot" onclick="carouselGo(14)"></button>
+      <button class="carousel-dot" onclick="carouselGo(15)"></button>
+      <button class="carousel-dot" onclick="carouselGo(16)"></button>
+      <button class="carousel-dot" onclick="carouselGo(17)"></button>
+      <button class="carousel-dot" onclick="carouselGo(18)"></button>
+    </div>
+  </div>
+</section>
+
+<section id="amenities">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal" style="color:rgba(181,101,46,0.75);">Estate Amenities</div>
+    <h2 class="section-title section-title--light reveal rd1">Life at La Buona Stella</h2>
+    <div class="amenities-intro reveal rd2">
+      <p>Every corner of the estate is designed for slow mornings and long dinners &mdash; from the working vineyard to the cobblestone patio beneath a shady walnut tree.</p>
+    </div>
+    <div class="amenities-grid">
+      <div class="amenity-card amenity-card--featured reveal"><div class="amenity-name">St. Helena Village</div><p class="amenity-desc">Peaceful and secluded, yet an easy walk to the shops, restaurants, and wine tasting rooms of St. Helena.</p></div>
+      <div class="amenity-card reveal rd1"><div class="amenity-name">P&eacute;tanque &amp; Croquet</div><p class="amenity-desc">A dedicated lawn for classic garden games, plus a hammock beneath the shady walnut tree.</p></div>
+      <div class="amenity-card reveal rd2"><div class="amenity-name">Cobblestone Patio</div><p class="amenity-desc">A private, shaded patio off the guest house with wrought-iron table and chairs for outdoor dining.</p></div>
+      <div class="amenity-card reveal rd3"><div class="amenity-name">Working Vineyard</div><p class="amenity-desc">Muscat grapes, walnut, oak and olive trees border the lawn, alongside the estate&rsquo;s own vineyard.</p></div>
+      <div class="amenity-card reveal rd4"><div class="amenity-name">Estate Chickens &amp; Doves</div><p class="amenity-desc">The property raises its own chickens and doves alongside olives and wine grapes.</p></div>
+      <div class="amenity-card reveal rd5"><div class="amenity-name">Bike Touring</div><p class="amenity-desc">The St. Helena Trek Cyclery rents quality road bikes for touring the valley, just a short ride away.</p></div>
+      <div class="amenity-card reveal"><div class="amenity-name">Outdoor Dining Pergolas</div><p class="amenity-desc">Multiple shaded pergolas set the scene for al fresco meals overlooking the vines.</p></div>
+      <div class="amenity-card reveal rd1"><div class="amenity-name">Pool House</div><p class="amenity-desc">A dedicated pool house with shower and changing room serves the swimming pool and spa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="neighborhood">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Napa Valley &middot; St. Helena</div>
+    <h2 class="section-title reveal rd1">St. Helena &amp; Napa Valley</h2>
+    <div class="neighborhood-layout">
+      <div>
+        <div class="walk-scores reveal rd2">
+          <div class="walk-score-item"><span class="ws-number">~75 mi</span><div class="ws-label">To San Francisco</div></div>
+          <div class="walk-score-item"><span class="ws-number">Walkable</span><div class="ws-label">To St. Helena Village</div></div>
+          <div class="walk-score-item"><span class="ws-number">30 Days</span><div class="ws-label">Minimum Stay</div></div>
+        </div>
+        <div class="neighborhood-copy reveal rd3">
+          <p>St. Helena sits at the heart of Napa Valley, surrounded by some of the world&rsquo;s most celebrated wineries and vineyards. The village itself offers acclaimed restaurants, boutique shopping, and the Culinary Institute of America at Greystone, all within easy walking distance of the estate.</p>
+          <p>Beyond St. Helena, the valley unfolds north to Calistoga&rsquo;s hot springs and south through Rutherford, Oakville, and Yountville toward Napa, with the Silverado Trail offering a scenic route past countless wineries along the way.</p>
+        </div>
+      </div>
+      <div class="neighborhood-highlights reveal rd2">
+        <div class="nh-item"><div class="nh-item-name">St. Helena Village</div><div class="nh-item-desc">Shops, dining &amp; wine tasting</div></div>
+        <div class="nh-item"><div class="nh-item-name">CIA at Greystone</div><div class="nh-item-desc">Culinary Institute of America</div></div>
+        <div class="nh-item"><div class="nh-item-name">Silverado Trail</div><div class="nh-item-desc">Scenic wine country drive</div></div>
+        <div class="nh-item"><div class="nh-item-name">Calistoga</div><div class="nh-item-desc">Hot springs &amp; mud baths</div></div>
+        <div class="nh-item"><div class="nh-item-name">Yountville</div><div class="nh-item-desc">Renowned fine dining</div></div>
+        <div class="nh-item"><div class="nh-item-name">Rutherford &amp; Oakville</div><div class="nh-item-desc">Historic wine appellations</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map-section">
+  <iframe src="https://www.google.com/maps?q=430+Pratt+Avenue,+St.+Helena,+CA+94574&output=embed" class="map-embed" allowfullscreen="" loading="lazy" title="430 Pratt Avenue, St. Helena map"></iframe>
+</section>
+
+<section id="schedule">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">Availability</div>
+    <h2 class="section-title reveal rd1">Plan Your Stay</h2>
+    <div class="schedule-layout">
+      <div>
+        <div class="open-house-card reveal rd2">
+          <div class="oh-date-box"><span class="oh-icon">&#127968;</span></div>
+          <div><div class="oh-type">30-Night Minimum</div><div class="oh-time">Extended Stays Only</div><div class="oh-note">This property must be rented for a minimum of 30 days. Reach out for current rates and available dates.</div></div>
+        </div>
+        <div class="open-house-card reveal rd3">
+          <div class="oh-date-box"><span class="oh-icon">&#128663;</span></div>
+          <div><div class="oh-type">Pool, Spa &amp; Vineyard</div><div class="oh-time">Whole-Estate Rental</div><div class="oh-note">Both La Cascina and the Il Pollaio guest house are included, along with the pool, spa, and grounds.</div></div>
+        </div>
+        <div class="schedule-actions reveal rd5">
+          <a href="#contact" class="btn-outline">Request Availability</a>
+        </div>
+      </div>
+      <div class="private-showing reveal rd2">
+        <div class="ps-title">Ready to Book?</div>
+        <p class="ps-sub">Reach out any time for current availability, monthly rates, and booking details &mdash; Naomi is happy to help plan your Napa Valley stay.</p>
+        <div class="ps-contact">
+          <div class="ps-contact-item"><span class="ps-icon">&#128222;</span><a href="tel:+14157163812" class="ps-val">(415) 716-3812</a></div>
+          <div class="ps-contact-item"><span class="ps-icon">&#9993;</span><a href="mailto:naomiglass16@gmail.com" class="ps-val">naomiglass16@gmail.com</a></div>
+        </div>
+        <a href="#contact" class="btn-gold">Send an Inquiry &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="agent">
+  <div class="section-inner" style="padding-top:0;padding-bottom:0;">
+    <div class="agent-grid">
+      <div class="agent-card reveal">
+        <div class="agent-presented">Presented By</div>
+        <div class="agent-name">Naomi Glass</div>
+        <div class="agent-title">REALTOR&reg; &middot; DRE #00614791</div>
+        <div class="agent-brokerage">Coldwell Banker, San Francisco</div>
+        <div class="agent-divider"></div>
+        <div class="agent-contacts">
+          <div class="agent-contact-row"><span class="ac-label">Mobile</span><a href="tel:+14157163812" class="ac-val">(415) 716-3812</a></div>
+          <div class="agent-contact-row"><span class="ac-label">Email</span><a href="mailto:naomiglass16@gmail.com" class="ac-val">naomiglass16@gmail.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal" style="justify-content:center;">Get in Touch</div>
+    <h2 class="section-title reveal rd1" style="text-align:center;margin-bottom:0.5rem;">Interested in Staying Here?</h2>
+    <div class="contact-layout" style="max-width:960px;margin:0 auto;">
+      <div class="contact-intro reveal rd2">
+        <p>Whether you&rsquo;d like to check available dates, ask about rates, or learn more about La Buona Stella and the surrounding Napa Valley &mdash; we&rsquo;re here to help.</p>
+        <p>Please note this property must be rented for a minimum of 30 days. Naomi responds promptly to all inquiries.</p>
+        <div style="margin-top:2rem;display:flex;flex-direction:column;gap:0.75rem;">
+          <a href="tel:+14157163812" class="btn-outline">&#128222; Call (415) 716-3812</a>
+          <a href="mailto:naomiglass16@gmail.com" class="btn-outline">&#9993; Send an Email</a>
+        </div>
+      </div>
+      <form id="contact-form" onsubmit="handleSubmit(event)" class="reveal rd3">
+        <div class="form-row-2">
+          <div class="form-group"><label class="form-label">Name *</label><input name="name" class="form-input" type="text" required placeholder="Your full name"></div>
+          <div class="form-group"><label class="form-label">Phone</label><input name="phone" class="form-input" type="tel" placeholder="(415) 000-0000"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email *</label><input name="email" class="form-input" type="email" required placeholder="your@email.com"></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea name="message" class="form-textarea" placeholder="I'm interested in the following dates..."></textarea></div>
+        <button type="submit" class="btn-gold">&#9993; Send Message</button>
+        <div id="form-success">&#10003;&nbsp; Thank you! Your email app should have opened with your message ready to send. If it didn&rsquo;t, please email naomiglass16@gmail.com directly.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="mobile-cta">
+  <a href="tel:+14157163812" class="mobile-cta-call">&#128222; Call Now</a>
+  <a href="#contact" class="mobile-cta-inquiry">&#9993; Inquire</a>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <a href="#hero" class="footer-brand">La Buona Stella &middot; St. Helena</a>
+    <div class="footer-right">
+      <div class="footer-mls">DRE #00614791</div>
+      <button class="footer-print" onclick="window.print()">&#128424; Print Listing</button>
+    </div>
+  </div>
+  <div class="footer-disc">Information deemed reliable but not guaranteed. Rates and availability are subject to change without notice. This property must be rented for a minimum of 30 days. Guests are responsible for verifying all information they deem important prior to booking. Equal Housing Opportunity.</div>
+</footer>
+
+<script>
+const progressBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  document.getElementById('top-nav').classList.toggle('scrolled', window.scrollY > 10);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (window.scrollY / max * 100) + '%';
+}, {passive:true});
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add('visible');
+    entry.target.querySelectorAll('[data-target]').forEach(el => {
+      if (!el.dataset.counted) animateCounter(el);
+    });
+  });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal, .ticker-stat').forEach(el => io.observe(el));
+
+function animateCounter(el) {
+  el.dataset.counted = '1';
+  const target = parseInt(el.dataset.target);
+  const start = performance.now();
+  const dur = 1000;
+  const update = (now) => {
+    const p = Math.min((now - start) / dur, 1);
+    const ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(ease * target);
+    if (p < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+let carouselIdx = 0;
+const carouselSlides = document.querySelectorAll('.carousel-slide');
+const carouselDotsEls = document.querySelectorAll('.carousel-dot');
+const carouselThumbsEls = document.querySelectorAll('.carousel-thumb');
+const carouselTotal = carouselSlides.length;
+
+function carouselUpdate() {
+  const slideW = document.getElementById('carouselViewport').offsetWidth;
+  document.getElementById('carouselTrack').style.transform = 'translateX(-' + (carouselIdx * slideW) + 'px)';
+  document.getElementById('carouselCurrent').textContent = carouselIdx + 1;
+  carouselDotsEls.forEach((d,i) => d.classList.toggle('active', i===carouselIdx));
+  carouselThumbsEls.forEach((t,i) => t.classList.toggle('active', i===carouselIdx));
+  carouselThumbsEls[carouselIdx]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+function carouselMove(dir) { carouselIdx = (carouselIdx+dir+carouselTotal)%carouselTotal; carouselUpdate(); }
+function carouselGo(idx) { carouselIdx=idx; carouselUpdate(); }
+
+let touchStartX = 0;
+const vp = document.getElementById('carouselViewport');
+vp.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+vp.addEventListener('touchend', e => {
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 40) carouselMove(diff > 0 ? 1 : -1);
+});
+
+const lbSlides = [
+  {src:'images/hero-exterior.jpg',label:'Pool & Sundance Spa'},
+  {src:'images/vineyard-view.jpg',label:'Estate Vineyard at Sunset'},
+  {src:'images/house-front-01.jpg',label:'La Cascina at Dusk'},
+  {src:'images/house-front-02.jpg',label:'Main House & Grounds'},
+  {src:'images/courtyard-fountain.jpg',label:'Courtyard Fountain'},
+  {src:'images/living-room-01.jpg',label:'Living Room'},
+  {src:'images/living-room-02.jpg',label:'Living Room & Vineyard View'},
+  {src:'images/dining-room.jpg',label:'Dining Area'},
+  {src:'images/master-bedroom-01.jpg',label:'Master Bedroom'},
+  {src:'images/master-bedroom-02.jpg',label:'Master Bedroom Detail'},
+  {src:'images/guest-bedroom.jpg',label:'Guest Bedroom'},
+  {src:'images/guest-bath.jpg',label:'Guest Bathroom'},
+  {src:'images/guesthouse-front.jpg',label:'Il Pollaio, Guest House Entrance'},
+  {src:'images/guesthouse-kitchen.jpg',label:'Guest House Living & Kitchenette'},
+  {src:'images/guesthouse-bed-01.jpg',label:'Guest House Sleeping Alcove'},
+  {src:'images/pergola-table.jpg',label:'Outdoor Dining Pergola'},
+  {src:'images/harvest-table.jpg',label:'Vineyard Harvest Table'},
+  {src:'images/petanque.jpg',label:'Pétanque on the Lawn'},
+  {src:'images/chickens.jpg',label:'Estate Chickens'},
+];
+let lbIdx = 0;
+function openLightbox(idx) {
+  lbIdx = idx; updateLightbox();
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lightboxMove(dir) {
+  lbIdx = (lbIdx+dir+lbSlides.length)%lbSlides.length; updateLightbox();
+}
+function updateLightbox() {
+  const s = lbSlides[lbIdx];
+  document.getElementById('lightbox-content').innerHTML =
+    '<img src="'+s.src+'" alt="'+s.label+'" style="max-width:100%;max-height:85vh;object-fit:contain;">';
+  document.getElementById('lightbox-counter').textContent = (lbIdx+1) + ' / ' + lbSlides.length;
+}
+document.getElementById('lightbox').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeLightbox();
+});
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key==='ArrowLeft') lightboxMove(-1);
+    if (e.key==='ArrowRight') lightboxMove(1);
+    if (e.key==='Escape') closeLightbox();
+  } else {
+    if (e.key==='ArrowLeft') carouselMove(-1);
+    if (e.key==='ArrowRight') carouselMove(1);
+  }
+});
+
+document.getElementById('hamburger').addEventListener('click', function() {
+  document.getElementById('nav-links').classList.toggle('open');
+});
+document.querySelectorAll('#nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('nav-links').classList.remove('open'));
+});
+
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 90) current = s.id; });
+  document.querySelectorAll('#nav-links a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, {passive:true});
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = e.target;
+  const name = form.querySelector('[name="name"]').value.trim();
+  const email = form.querySelector('[name="email"]').value.trim();
+  const phone = form.querySelector('[name="phone"]').value.trim();
+  const message = form.querySelector('[name="message"]').value.trim();
+  const subject = encodeURIComponent('Napa Valley Inquiry: La Buona Stella');
+  const body = encodeURIComponent(
+    'Name: ' + name + '\n' +
+    'Email: ' + email + '\n' +
+    'Phone: ' + phone + '\n\n' +
+    message
+  );
+  window.location.href = 'mailto:naomiglass16@gmail.com?subject=' + subject + '&body=' + body;
+  document.getElementById('form-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
